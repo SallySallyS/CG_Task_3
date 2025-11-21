@@ -2,10 +2,18 @@ package com.cgvsu.math;
 
 // Это заготовка для собственной библиотеки для работы с линейной алгеброй
 public class Vector2f {
+    float x, y;
+
     public Vector2f(float x, float y) {
         this.x = x;
         this.y = y;
     }
 
-    float x, y;
+    public float getY() {
+        return y;
+    }
+
+    public float getX() {
+        return x;
+    }
 }
