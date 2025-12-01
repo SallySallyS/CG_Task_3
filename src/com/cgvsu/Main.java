@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        Path fileName = Path.of("test.obj");
+        Path fileName = Path.of("WrapBody.obj");
         String fileContent = Files.readString(fileName);
 
         // Читаем модель из файла
@@ -24,7 +24,7 @@ public class Main {
         model.computeNormals();
 
         // Записываем результат через ObjWriter
-        ObjWriter.write(model, "result.obj");
+        ObjWriter.write(model, "WrapBodyResult.obj");
 
         System.out.println("OBJ file with computed normals saved to result.obj");
     }

@@ -13,24 +13,17 @@ public class Model {
 
     public void computeNormals() {
         normals.clear();
-
-        // Инициализируем нулевые нормали
         for (int i = 0; i < vertices.size(); i++) {
             normals.add(new Vector3f(0, 0, 0));
         }
 
-        // Суммируем нормали полигонов
         for (Polygon polygon : polygons) {
             Vector3f polygonNormal = computePolygonNormal(polygon);
             if (polygonNormal != null) {
                 addPolygonNormalToVertices(polygon, polygonNormal);
             }
         }
-
-        // Нормализуем итоговые нормали
         normalizeAllNormals();
-
-        // Обновляем индексы в полигонах
         updatePolygonNormalIndices();
     }
 
@@ -41,7 +34,6 @@ public class Model {
         Vector3f sumNormal = new Vector3f(0, 0, 0);
         Vector3f v1 = vertices.get(vertexIndices.get(0));
 
-        // Разбиваем полигон на треугольники от первой вершины
         for (int i = 1; i < vertexIndices.size() - 1; i++) {
             Vector3f v2 = vertices.get(vertexIndices.get(i));
             Vector3f v3 = vertices.get(vertexIndices.get(i + 1));
@@ -66,7 +58,7 @@ public class Model {
     private void addPolygonNormalToVertices(Polygon polygon, Vector3f polygonNormal) {
         for (Integer vertexIndex : polygon.getVertexIndices()) {
             Vector3f currentNormal = normals.get(vertexIndex);
-            // Создаем новый объект вместо изменения существующего
+
             Vector3f newNormal = new Vector3f(
                     currentNormal.getX() + polygonNormal.getX(),
                     currentNormal.getY() + polygonNormal.getY(),
