@@ -35,17 +35,7 @@ public class Model {
         Vector3f v1 = vertices.get(vertexIndices.get(0));
 
         for (int i = 1; i < vertexIndices.size() - 1; i++) {
-            Vector3f v2 = vertices.get(vertexIndices.get(i));
-            Vector3f v3 = vertices.get(vertexIndices.get(i + 1));
-
-            Vector3f edge1 = new Vector3f(v2.getX() - v1.getX(), v2.getY() - v1.getY(), v2.getZ() - v1.getZ());
-            Vector3f edge2 = new Vector3f(v3.getX() - v1.getX(), v3.getY() - v1.getY(), v3.getZ() - v1.getZ());
-
-            Vector3f triangleNormal = new Vector3f(
-                    edge1.getY() * edge2.getZ() - edge1.getZ() * edge2.getY(),
-                    edge1.getZ() * edge2.getX() - edge1.getX() * edge2.getZ(),
-                    edge1.getX() * edge2.getY() - edge1.getY() * edge2.getX()
-            );
+            Vector3f triangleNormal = getVector3f(vertexIndices, i, v1);
 
             sumNormal.setX(sumNormal.getX() + triangleNormal.getX());
             sumNormal.setY(sumNormal.getY() + triangleNormal.getY());
@@ -53,6 +43,21 @@ public class Model {
         }
 
         return sumNormal;
+    }
+
+    private Vector3f getVector3f(ArrayList<Integer> vertexIndices, int i, Vector3f v1) {
+        Vector3f v2 = vertices.get(vertexIndices.get(i));
+        Vector3f v3 = vertices.get(vertexIndices.get(i + 1));
+
+        Vector3f edge1 = new Vector3f(v2.getX() - v1.getX(), v2.getY() - v1.getY(), v2.getZ() - v1.getZ());
+        Vector3f edge2 = new Vector3f(v3.getX() - v1.getX(), v3.getY() - v1.getY(), v3.getZ() - v1.getZ());
+
+        return new Vector3f(
+                edge1.getY() * edge2.getZ() - edge1.getZ() * edge2.getY(),
+                edge1.getZ() * edge2.getX() - edge1.getX() * edge2.getZ(),
+                edge1.getX() * edge2.getY() - edge1.getY() * edge2.getX()
+        );
+
     }
 
     private void addPolygonNormalToVertices(Polygon polygon, Vector3f polygonNormal) {
